@@ -1,0 +1,10 @@
+# Keep Colab's CUDA-enabled torch build; this package requires torch >=2.5,<3.
+numpy>=1.26,<3
+pyarrow>=16
+rtdl_num_embeddings==0.0.12
+tensorboard>=2.16,<3
+tqdm>=4.66
+pandas>=2.1,<4
+matplotlib>=3.7,<4
+psutil>=5.9
+# Optional remote tracking: pip install clearml

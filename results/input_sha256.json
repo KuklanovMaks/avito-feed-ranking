@@ -1,0 +1,8 @@
+{
+  "residual_trajectory_slate.parquet": "9af250132ba2ff0681dd0cffd093ada80dfc71f542e2a0d18e3af00014353b21",
+  "test_kd_light6_s268.parquet": "514faf15d5c1d3d225f50d315f3f12089602c79416d848da18e70f7f51ff1f00",
+  "test_kd_full192_pair_s126.parquet": "5360f373555341a41f06b7a895236f271ac5035d6677a6d86f73a235ae73ab05",
+  "test_kd_full192_pair_s127.parquet": "5eab3c2fea27eb573b9a67c28009cdcfd69fb48c4d40ecc65713cab5a670f4c0",
+  "nn_w5_e10_base_s951_trainonly_test.npy": "68cc77cf05b1b53ea1b8309fbb6f0972b8656d55ae15920ab17f1ded81635fc4",
+  "nn_w5_e10_base_s951_n2cpv3s3_test.npy": "d6da62a0a06cfbb3f21cee3a7c9e636babee8a2a58de7999b68abcf24638a03d"
+}

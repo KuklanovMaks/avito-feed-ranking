@@ -1,0 +1,40 @@
+{
+  "forward": {
+    "long_feeds": 2561,
+    "positive_rank_below30": 2802,
+    "deep_recovered_standalone": 65,
+    "all_promoted_standalone": 4846,
+    "metric_standalone": {
+      "feeds": 2561,
+      "baseline": 0.290432368396135,
+      "candidate": 0.26677626497832063,
+      "delta": -0.02365610341781433,
+      "ci95": [
+        -0.02941615948334913,
+        -0.01820024778862479
+      ],
+      "rescues": 265,
+      "rescues_from_below30": 65,
+      "displaced": 456
+    }
+  },
+  "reverse": {
+    "long_feeds": 2785,
+    "positive_rank_below30": 3024,
+    "deep_recovered_standalone": 67,
+    "all_promoted_standalone": 5221,
+    "metric_standalone": {
+      "feeds": 2785,
+      "baseline": 0.2886400786809655,
+      "candidate": 0.2654719388527977,
+      "delta": -0.023168139828167785,
+      "ci95": [
+        -0.028467896937334362,
+        -0.01787343790945462
+      ],
+      "rescues": 278,
+      "rescues_from_below30": 67,
+      "displaced": 476
+    }
+  }
+}

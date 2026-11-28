@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.ipynb_checkpoints/
+.work/
+.env
+data/
+artifacts/
+runs/
+*.zip
+*.npy
+*.npz
+*.parquet
+*.pt
+*.pth
+*.cbm
+*.partial

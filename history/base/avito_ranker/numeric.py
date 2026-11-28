@@ -1,0 +1,90 @@
+"""Author PLE embeddings, two full-matrix DCNv2 layers and a parallel MLP."""
+
+import torch
+from rtdl_num_embeddings import PiecewiseLinearEmbeddings
+from torch import nn
+
+from .layers import mlp
+
+
+class FeatureEmbeddings(nn.Module):
+    def __init__(self, edges, width):
+        super().__init__()
+        active = [i for i, values in enumerate(edges) if len(values) >= 2]
+        self.features, self.width = len(edges), width
+        self.register_buffer("active", torch.tensor(active, dtype=torch.long))
+        self.register_buffer(
+            "first", torch.tensor([edges[i][0] for i in active], dtype=torch.float32)
+        )
+        self.register_buffer(
+            "last", torch.tensor([edges[i][-1] for i in active], dtype=torch.float32)
+        )
+        self.ple = (
+            PiecewiseLinearEmbeddings(
+                [torch.tensor(edges[i], dtype=torch.float32) for i in active],
+                d_embedding=width,
+                activation=False,
+                version="A",
+            )
+            if active
+            else None
+        )
+        self.collect_diagnostics = False
+        self.stats = {}
+
+    def forward(self, values, available):
+        with torch.autocast(device_type=values.device.type, enabled=False):
+            output = values.new_zeros((len(values), self.features, self.width), dtype=torch.float32)
+            if self.ple is None:
+                return output.flatten(1)
+            present = available[:, self.active]
+            selected = values[:, self.active].float()
+            safe = torch.where(present, selected, self.first)
+            encoded = self.ple(safe).masked_fill(~present[..., None], 0)
+            output[:, self.active] = encoded
+            if self.collect_diagnostics:
+                with torch.no_grad():
+                    outside = ((selected < self.first) | (selected > self.last)) & present
+                    self.stats = {
+                        "outside_knots_fraction": outside.sum() / present.sum().clamp_min(1),
+                        "embedding_rms": encoded.float().square().mean().sqrt(),
+                    }
+            return output.flatten(1)
+
+
+class NumericEncoder(nn.Module):
+    def __init__(self, config, knots):
+        super().__init__()
+        self.candidate_ple = FeatureEmbeddings(knots["edges"][:16], config.ple_width)
+        self.shared_ple = FeatureEmbeddings(knots["edges"][16:], config.ple_width)
+        width = 23 * config.ple_width + 30 + 32
+        self.cross = nn.ModuleList([nn.Linear(width, width) for _ in range(2)])
+        self.deep = mlp([width, config.numeric_hidden, config.numeric_width], config.dropout)
+        self.fusion = nn.Linear(width + config.numeric_width, config.numeric_width)
+        self.collect_diagnostics = False
+        self.stats = {}
+
+    def forward(self, batch, category):
+        mask = batch["candidate_mask"]
+        candidate = batch["candidate_numeric"][mask]
+        shared = batch["shared_numeric"]
+        ce = self.candidate_ple(candidate[:, :16], batch["candidate_available"][mask])
+        se = self.shared_ple(shared[:, :7], batch["shared_available"])
+        owners = mask.nonzero(as_tuple=True)[0]
+        x0 = torch.cat([ce, se[owners], candidate, shared[owners], category[mask].float()], dim=-1)
+        with torch.autocast(device_type=x0.device.type, enabled=False):
+            cross = x0.float()
+            for layer in self.cross:
+                cross = cross + x0 * layer(cross)
+        deep = self.deep(x0)
+        encoded = self.fusion(torch.cat([cross, deep.float()], dim=-1))
+        output = encoded.new_zeros((*mask.shape, encoded.shape[-1]))
+        output[mask] = encoded
+        if self.collect_diagnostics:
+            with torch.no_grad():
+                self.stats = {
+                    "input_rms": x0.square().mean().sqrt(),
+                    "cross_rms": cross.square().mean().sqrt(),
+                    "output_rms": encoded.float().square().mean().sqrt(),
+                }
+        return output

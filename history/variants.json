@@ -1,0 +1,223 @@
+{
+  "direct_history": {
+    "parent": "base",
+    "replace": [
+      "config.py",
+      "initialization.py",
+      "layers.py",
+      "model.py"
+    ],
+    "remove": []
+  },
+  "embedding_norms": {
+    "parent": "base",
+    "replace": [
+      "config.py",
+      "features.py",
+      "initialization.py",
+      "layers.py",
+      "model.py",
+      "numeric.py"
+    ],
+    "remove": []
+  },
+  "engineered_signals": {
+    "parent": "embedding_norms",
+    "replace": [
+      "config.py",
+      "context_features.py",
+      "engineered.py",
+      "exposure.py",
+      "features.py",
+      "history_features.py",
+      "initialization.py",
+      "model.py",
+      "numeric.py",
+      "target_prior.py"
+    ],
+    "remove": []
+  },
+  "engineered_signals_v2": {
+    "parent": "engineered_signals",
+    "replace": [
+      "cb_features.py",
+      "config.py",
+      "engineered.py"
+    ],
+    "remove": []
+  },
+  "exposure_features": {
+    "parent": "engineered_signals",
+    "replace": [
+      "config.py",
+      "features.py",
+      "initialization.py",
+      "numeric.py"
+    ],
+    "remove": [
+      "context_features.py",
+      "engineered.py",
+      "history_features.py",
+      "target_prior.py"
+    ]
+  },
+  "factorized_intent_v1": {
+    "parent": "embedding_norms",
+    "replace": [
+      "config.py",
+      "features.py",
+      "field_numeric.py",
+      "history_intent.py",
+      "history_readout.py",
+      "initialization.py",
+      "model.py",
+      "numeric.py",
+      "routing_initialization.py"
+    ],
+    "remove": []
+  },
+  "factorized_joint_v1": {
+    "parent": "factorized_intent_v1",
+    "replace": [
+      "config.py",
+      "history_readout.py",
+      "initialization.py",
+      "model.py"
+    ],
+    "remove": [
+      "history_intent.py"
+    ]
+  },
+  "factorized_prior_v1": {
+    "parent": "factorized_intent_v1",
+    "replace": [
+      "config.py",
+      "history_readout.py",
+      "initialization.py"
+    ],
+    "remove": [
+      "history_intent.py"
+    ]
+  },
+  "factorized_signals_v1": {
+    "parent": "factorized_prior_v1",
+    "replace": [
+      "history_readout.py"
+    ],
+    "remove": []
+  },
+  "feature_signals": {
+    "parent": "factorized_joint_v1",
+    "replace": [
+      "config.py",
+      "initialization.py",
+      "model.py",
+      "numeric.py"
+    ],
+    "remove": [
+      "field_numeric.py",
+      "history_readout.py",
+      "routing_initialization.py"
+    ]
+  },
+  "gate_stability": {
+    "parent": "base",
+    "replace": [
+      "config.py",
+      "layers.py",
+      "model.py"
+    ],
+    "remove": []
+  },
+  "history_skip": {
+    "parent": "feature_signals",
+    "replace": [
+      "config.py",
+      "initialization.py",
+      "model.py"
+    ],
+    "remove": []
+  },
+  "history_strength": {
+    "parent": "exposure_features",
+    "replace": [
+      "config.py",
+      "features.py",
+      "initialization.py",
+      "numeric.py"
+    ],
+    "remove": []
+  },
+  "plain_transformer": {
+    "parent": "base",
+    "replace": [
+      "config.py",
+      "initialization.py",
+      "layers.py",
+      "model.py"
+    ],
+    "remove": []
+  },
+  "recency_bias": {
+    "parent": "feature_signals",
+    "replace": [
+      "config.py",
+      "initialization.py",
+      "layers.py",
+      "model.py"
+    ],
+    "remove": []
+  },
+  "recent_category": {
+    "parent": "feature_signals",
+    "replace": [
+      "config.py",
+      "initialization.py",
+      "numeric.py"
+    ],
+    "remove": []
+  },
+  "routing_architectures_v1": {
+    "parent": "factorized_joint_v1",
+    "replace": [
+      "config.py",
+      "initialization.py",
+      "model.py"
+    ],
+    "remove": [
+      "field_numeric.py",
+      "history_readout.py",
+      "routing_initialization.py"
+    ]
+  },
+  "target_prior_signals": {
+    "parent": "engineered_signals",
+    "replace": [
+      "config.py",
+      "features.py",
+      "numeric.py",
+      "target_prior.py"
+    ],
+    "remove": [
+      "context_features.py",
+      "engineered.py",
+      "history_features.py"
+    ]
+  },
+  "target_prior_signals_v2": {
+    "parent": "target_prior_signals",
+    "replace": [
+      "target_prior.py"
+    ],
+    "remove": []
+  },
+  "unified_signals": {
+    "parent": "exposure_features",
+    "replace": [
+      "config.py",
+      "initialization.py",
+      "numeric.py"
+    ],
+    "remove": []
+  }
+}

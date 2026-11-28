@@ -1,0 +1,14 @@
+{
+  "submission": "distilled_two_students.parquet",
+  "public_ndcg": 0.393379927189148,
+  "rows": 2904806,
+  "feeds": 28595,
+  "sha256": "adca7de9f8832ebbf11a64d456c3b598ae8719fa20bd98a80d99df93a9e80c79",
+  "verification": "CPU replay from six saved predictions, byte-for-byte identical to the accepted file",
+  "environment": {
+    "python": "3.12",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1"
+  }
+}

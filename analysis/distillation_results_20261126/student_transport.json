@@ -1,0 +1,70 @@
+{
+  "forward": {
+    "pool": {
+      "observed_delta": 0.003446439615270784,
+      "transported_delta": 0.0031589028157134186,
+      "observed_by_position_1_2to10_rest": [
+        0.002921939986638711,
+        0.0019020392142422456,
+        -0.0013775395856101727
+      ],
+      "transported_by_position_1_2to10_rest": [
+        0.0021042398030148134,
+        0.0027222002158999994,
+        -0.0016675372032013943
+      ],
+      "covered_test_fraction": 1.0,
+      "effective_validation_feeds": 4701.467800220544
+    },
+    "student": {
+      "observed_delta": 0.0022844042367427897,
+      "transported_delta": 0.002060652759485015,
+      "observed_by_position_1_2to10_rest": [
+        0.0038871273752200956,
+        -0.0015040150714282776,
+        -9.87080670490279e-05
+      ],
+      "transported_by_position_1_2to10_rest": [
+        0.0031127452971901645,
+        -0.001136137921027144,
+        8.404538332199456e-05
+      ],
+      "covered_test_fraction": 1.0,
+      "effective_validation_feeds": 4701.467800220544
+    }
+  },
+  "reverse": {
+    "pool": {
+      "observed_delta": 0.0025198350240273892,
+      "transported_delta": 0.0029586794482571125,
+      "observed_by_position_1_2to10_rest": [
+        0.0008345817049452528,
+        0.0029863695163157497,
+        -0.001301116197233613
+      ],
+      "transported_by_position_1_2to10_rest": [
+        0.002624252155117143,
+        0.00306947944906638,
+        -0.0027350521559264106
+      ],
+      "covered_test_fraction": 0.9995453750655708,
+      "effective_validation_feeds": 2091.5039649196465
+    },
+    "student": {
+      "observed_delta": 0.0019643048265481247,
+      "transported_delta": 0.0004738130612665075,
+      "observed_by_position_1_2to10_rest": [
+        4.048099668403608e-05,
+        0.0031845181090804303,
+        -0.0012606942792163416
+      ],
+      "transported_by_position_1_2to10_rest": [
+        -0.001406800331460315,
+        0.005244192893457483,
+        -0.0033635795007306607
+      ],
+      "covered_test_fraction": 0.9995453750655708,
+      "effective_validation_feeds": 2091.5039649196465
+    }
+  }
+}

@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.ipynb text eol=lf
+*.png binary
+# Архивные раннеры проверяют исходные байты модулей, включая окончания строк.
+history/base/**/*.py -text
+history/variants/**/*.py -text
+history/modules/**/*.py -text
+history/runners/**/*.py -text

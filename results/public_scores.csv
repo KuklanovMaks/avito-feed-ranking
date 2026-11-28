@@ -1,0 +1,13 @@
+submission,public_ndcg
+factorized_history_ce_step31339_20261116.parquet,0.37522187282899544
+single.parquet,0.3902525336379757
+single_tree10.parquet,0.3900465628171981
+residual_catboost.parquet,0.3905053647874654
+combined_tree10.parquet,0.38954787059590135
+single90_factorized10.parquet,0.389694324208181
+residual_trajectory_slate.parquet,0.3906051805280757
+independent_light.parquet,0.38985589109772684
+distilled_student.parquet,0.3921554549005083
+distilled_pair.parquet,0.392723279431513
+distilled_margins.parquet,0.3930823563635697
+distilled_two_students.parquet,0.393379927189148

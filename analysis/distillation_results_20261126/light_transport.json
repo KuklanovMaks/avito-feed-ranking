@@ -1,0 +1,38 @@
+{
+  "forward": {
+    "pool": {
+      "observed_delta": 0.0018274149869160609,
+      "transported_delta": 0.0019549388169170998,
+      "observed_by_position_1_2to10_rest": [
+        0.0024445545649919315,
+        -0.0004344657022158487,
+        -0.000182673875860022
+      ],
+      "transported_by_position_1_2to10_rest": [
+        0.0020049853809650763,
+        0.0004801634626919101,
+        -0.0005302100267398866
+      ],
+      "covered_test_fraction": 1.0,
+      "effective_validation_feeds": 4701.467800220544
+    }
+  },
+  "reverse": {
+    "pool": {
+      "observed_delta": 0.0011055835347669526,
+      "transported_delta": -0.0006502553173955458,
+      "observed_by_position_1_2to10_rest": [
+        -0.0006501319881809885,
+        0.0025296307008009352,
+        -0.0007739151778529943
+      ],
+      "transported_by_position_1_2to10_rest": [
+        -0.004837283497886428,
+        0.005943805082587113,
+        -0.0017567769020962313
+      ],
+      "covered_test_fraction": 0.9995453750655708,
+      "effective_validation_feeds": 2091.5039649196465
+    }
+  }
+}

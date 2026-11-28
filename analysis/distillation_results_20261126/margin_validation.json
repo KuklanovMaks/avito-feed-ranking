@@ -1,0 +1,120 @@
+{
+  "forward": {
+    "vs_submitted": {
+      "all": {
+        "feeds": 6878,
+        "baseline": 0.39898280167664874,
+        "candidate": 0.39938641224237087,
+        "delta": 0.00040361056572213764,
+        "ci95": [
+          -0.0007240166031711231,
+          0.0016293667710190857
+        ],
+        "rescues": 62,
+        "rescues_from_below30": 0,
+        "displaced": 82
+      },
+      "long": {
+        "feeds": 2561,
+        "baseline": 0.29371168550640975,
+        "candidate": 0.29389312709137055,
+        "delta": 0.0001814415849608501,
+        "ci95": [
+          -0.0011194516785069362,
+          0.0013918335661679512
+        ],
+        "rescues": 16,
+        "rescues_from_below30": 0,
+        "displaced": 28
+      },
+      "short": {
+        "feeds": 4317,
+        "baseline": 0.4614334221334434,
+        "candidate": 0.46196883134631156,
+        "delta": 0.0005354092128682248,
+        "ci95": [
+          -0.001201659938664893,
+          0.002242357530916965
+        ],
+        "rescues": 46,
+        "rescues_from_below30": 0,
+        "displaced": 54
+      }
+    },
+    "exposure_length_weighted": {
+      "observed_delta": 0.0004036105657221369,
+      "transported_delta": 0.0002727255090563195,
+      "observed_by_position_1_2to10_rest": [
+        0.0010221797327436195,
+        -0.0014954114812272133,
+        0.0008768423142057307
+      ],
+      "transported_by_position_1_2to10_rest": [
+        0.00036298749900124164,
+        -0.001133871222713251,
+        0.001043609232768329
+      ],
+      "covered_test_fraction": 1.0,
+      "effective_validation_feeds": 4701.467800220544
+    }
+  },
+  "reverse": {
+    "vs_submitted": {
+      "all": {
+        "feeds": 7542,
+        "baseline": 0.39835033698725525,
+        "candidate": 0.39910110313626584,
+        "delta": 0.0007507661490106075,
+        "ci95": [
+          -0.0003654895561129326,
+          0.0018610234755778512
+        ],
+        "rescues": 94,
+        "rescues_from_below30": 0,
+        "displaced": 77
+      },
+      "long": {
+        "feeds": 2785,
+        "baseline": 0.29304697264699825,
+        "candidate": 0.2935020715652704,
+        "delta": 0.0004550989182721977,
+        "ci95": [
+          -0.0006358147744234744,
+          0.001557480065602775
+        ],
+        "rescues": 47,
+        "rescues_from_below30": 0,
+        "displaced": 35
+      },
+      "short": {
+        "feeds": 4757,
+        "baseline": 0.4600005092991359,
+        "candidate": 0.4609243747202941,
+        "delta": 0.0009238654211582785,
+        "ci95": [
+          -0.0006446401841657785,
+          0.00252977820345761
+        ],
+        "rescues": 47,
+        "rescues_from_below30": 0,
+        "displaced": 42
+      }
+    },
+    "exposure_length_weighted": {
+      "observed_delta": 0.0007507661490106058,
+      "transported_delta": 0.000610581269634921,
+      "observed_by_position_1_2to10_rest": [
+        0.0005092842370138017,
+        0.0007946381588899243,
+        -0.0005531562468931202
+      ],
+      "transported_by_position_1_2to10_rest": [
+        -0.0003801964088130243,
+        0.0011217076450715073,
+        -0.000130929966623562
+      ],
+      "covered_test_fraction": 0.9995453750655708,
+      "effective_validation_feeds": 2091.5039649196465
+    }
+  }
+}

@@ -1,0 +1,624 @@
+{
+  "validation": {
+    "forward": {
+      "two_students": {
+        "ndcg": {
+          "all": {
+            "feeds": 6878,
+            "baseline": 0.39938641224237087,
+            "candidate": 0.4004454115102099,
+            "delta": 0.0010589992678390738,
+            "ci95": [
+              -3.348290486628301e-05,
+              0.002197983725091351
+            ],
+            "rescues": 128,
+            "rescues_from_below30": 0,
+            "displaced": 102
+          },
+          "long": {
+            "feeds": 2561,
+            "baseline": 0.29389312709137055,
+            "candidate": 0.2948482739739251,
+            "delta": 0.0009551468825545252,
+            "ci95": [
+              -0.0004219705393166992,
+              0.0023494845215973506
+            ],
+            "rescues": 57,
+            "rescues_from_below30": 0,
+            "displaced": 43
+          },
+          "short": {
+            "feeds": 4317,
+            "baseline": 0.46196883134631156,
+            "candidate": 0.46308943959230997,
+            "delta": 0.0011206082459983807,
+            "ci95": [
+              -0.00046938534685217616,
+              0.0028186110445759197
+            ],
+            "rescues": 71,
+            "rescues_from_below30": 0,
+            "displaced": 59
+          }
+        },
+        "clicked_first_gained": 61,
+        "clicked_first_lost": 45,
+        "test_mix": {
+          "observed_delta": 0.0010589992678390746,
+          "transported_delta": 0.00142323924347777,
+          "observed_by_position_1_2to10_rest": [
+            0.002048522138217975,
+            -0.00029164615033244295,
+            -0.0006978767200464574
+          ],
+          "transported_by_position_1_2to10_rest": [
+            0.002401623563129418,
+            2.3152798463334968e-05,
+            -0.0010015371181149827
+          ],
+          "covered_test_fraction": 1.0,
+          "effective_validation_feeds": 4701.467800220544
+        }
+      },
+      "smooth_first": {
+        "ndcg": {
+          "all": {
+            "feeds": 6878,
+            "baseline": 0.39938641224237087,
+            "candidate": 0.39956159768973576,
+            "delta": 0.00017518544736483011,
+            "ci95": [
+              -0.0001347776439667154,
+              0.000490713714335998
+            ],
+            "rescues": 19,
+            "rescues_from_below30": 0,
+            "displaced": 16
+          },
+          "long": {
+            "feeds": 2561,
+            "baseline": 0.29389312709137055,
+            "candidate": 0.2942722876985588,
+            "delta": 0.0003791606071881802,
+            "ci95": [
+              -0.0001630700386022622,
+              0.001013539010946771
+            ],
+            "rescues": 4,
+            "rescues_from_below30": 0,
+            "displaced": 7
+          },
+          "short": {
+            "feeds": 4317,
+            "baseline": 0.46196883134631156,
+            "candidate": 0.46202301137688057,
+            "delta": 5.418003056899979e-05,
+            "ci95": [
+              -0.00032506939882743764,
+              0.0004474385262416206
+            ],
+            "rescues": 15,
+            "rescues_from_below30": 0,
+            "displaced": 9
+          }
+        },
+        "clicked_first_gained": 9,
+        "clicked_first_lost": 2,
+        "test_mix": {
+          "observed_delta": 0.00017518544736483022,
+          "transported_delta": -9.478827485353381e-05,
+          "observed_by_position_1_2to10_rest": [
+            0.0008822057451463922,
+            -0.0004884567356280384,
+            -0.00021856356215352364
+          ],
+          "transported_by_position_1_2to10_rest": [
+            0.0003842708054089532,
+            -0.00031032783742246573,
+            -0.0001687312428400213
+          ],
+          "covered_test_fraction": 1.0,
+          "effective_validation_feeds": 4701.467800220544
+        }
+      },
+      "two_students_smooth": {
+        "ndcg": {
+          "all": {
+            "feeds": 6878,
+            "baseline": 0.39938641224237087,
+            "candidate": 0.4003523838694387,
+            "delta": 0.0009659716270678387,
+            "ci95": [
+              -0.00012992058186108926,
+              0.002109843816042845
+            ],
+            "rescues": 128,
+            "rescues_from_below30": 0,
+            "displaced": 104
+          },
+          "long": {
+            "feeds": 2561,
+            "baseline": 0.29389312709137055,
+            "candidate": 0.29467275636757284,
+            "delta": 0.00077962927620232,
+            "ci95": [
+              -0.0005913568805908525,
+              0.0021720321582318217
+            ],
+            "rescues": 54,
+            "rescues_from_below30": 0,
+            "displaced": 43
+          },
+          "short": {
+            "feeds": 4317,
+            "baseline": 0.46196883134631156,
+            "candidate": 0.46304534797235253,
+            "delta": 0.0010765166260408743,
+            "ci95": [
+              -0.0005525480663372977,
+              0.0027596119006489976
+            ],
+            "rescues": 74,
+            "rescues_from_below30": 0,
+            "displaced": 61
+          }
+        },
+        "clicked_first_gained": 60,
+        "clicked_first_lost": 45,
+        "test_mix": {
+          "observed_delta": 0.0009659716270678393,
+          "transported_delta": 0.0012531223159467687,
+          "observed_by_position_1_2to10_rest": [
+            0.0019555015639228022,
+            -0.0003134992321270938,
+            -0.000676030704727869
+          ],
+          "transported_by_position_1_2to10_rest": [
+            0.0023760995407589667,
+            -0.0002679754530831226,
+            -0.0008550017717290756
+          ],
+          "covered_test_fraction": 1.0,
+          "effective_validation_feeds": 4701.467800220544
+        }
+      },
+      "smoothing_increment": {
+        "ndcg": {
+          "all": {
+            "feeds": 6878,
+            "baseline": 0.4004454115102099,
+            "candidate": 0.4003523838694387,
+            "delta": -9.30276407712348e-05,
+            "ci95": [
+              -0.0003222047372773068,
+              0.00013727925111981762
+            ],
+            "rescues": 6,
+            "rescues_from_below30": 0,
+            "displaced": 8
+          },
+          "long": {
+            "feeds": 2561,
+            "baseline": 0.2948482739739251,
+            "candidate": 0.29467275636757284,
+            "delta": -0.00017551760635220521,
+            "ci95": [
+              -0.0005652761132861318,
+              0.00011640584244782973
+            ],
+            "rescues": 2,
+            "rescues_from_below30": 0,
+            "displaced": 5
+          },
+          "short": {
+            "feeds": 4317,
+            "baseline": 0.46308943959230997,
+            "candidate": 0.46304534797235253,
+            "delta": -4.409161995750643e-05,
+            "ci95": [
+              -0.0003483223041331106,
+              0.0002505791250939042
+            ],
+            "rescues": 4,
+            "rescues_from_below30": 0,
+            "displaced": 3
+          }
+        },
+        "clicked_first_gained": 2,
+        "clicked_first_lost": 3,
+        "test_mix": {
+          "observed_delta": -9.30276407712346e-05,
+          "transported_delta": -0.00017011692753100182,
+          "observed_by_position_1_2to10_rest": [
+            -9.302057429517285e-05,
+            -2.1853081794650418e-05,
+            2.184601531858866e-05
+          ],
+          "transported_by_position_1_2to10_rest": [
+            -2.5524022370450566e-05,
+            -0.0002911282515464581,
+            0.00014653534638590687
+          ],
+          "covered_test_fraction": 1.0,
+          "effective_validation_feeds": 4701.467800220544
+        }
+      },
+      "second_increment_after_smoothing": {
+        "ndcg": {
+          "all": {
+            "feeds": 6878,
+            "baseline": 0.39956159768973576,
+            "candidate": 0.4003523838694387,
+            "delta": 0.0007907861797030089,
+            "ci95": [
+              -0.0003019022540148813,
+              0.001920278392321523
+            ],
+            "rescues": 125,
+            "rescues_from_below30": 0,
+            "displaced": 104
+          },
+          "long": {
+            "feeds": 2561,
+            "baseline": 0.2942722876985588,
+            "candidate": 0.29467275636757284,
+            "delta": 0.00040046866901413946,
+            "ci95": [
+              -0.0009812849471725893,
+              0.0017478942033314735
+            ],
+            "rescues": 55,
+            "rescues_from_below30": 0,
+            "displaced": 41
+          },
+          "short": {
+            "feeds": 4317,
+            "baseline": 0.46202301137688057,
+            "candidate": 0.46304534797235253,
+            "delta": 0.0010223365954718745,
+            "ci95": [
+              -0.0005255313113736147,
+              0.0027182139874952476
+            ],
+            "rescues": 70,
+            "rescues_from_below30": 0,
+            "displaced": 63
+          }
+        },
+        "clicked_first_gained": 56,
+        "clicked_first_lost": 48,
+        "test_mix": {
+          "observed_delta": 0.0007907861797030079,
+          "transported_delta": 0.0013479105908003027,
+          "observed_by_position_1_2to10_rest": [
+            0.0010732958187764097,
+            0.0001749575035009437,
+            -0.0004574671425743455
+          ],
+          "transported_by_position_1_2to10_rest": [
+            0.0019918287353500133,
+            4.235238433934292e-05,
+            -0.0006862705288890533
+          ],
+          "covered_test_fraction": 1.0,
+          "effective_validation_feeds": 4701.467800220544
+        }
+      }
+    },
+    "reverse": {
+      "two_students": {
+        "ndcg": {
+          "all": {
+            "feeds": 7542,
+            "baseline": 0.39910110313626584,
+            "candidate": 0.3986957234840372,
+            "delta": -0.0004053796522286273,
+            "ci95": [
+              -0.0014931501435261282,
+              0.0006696536811049813
+            ],
+            "rescues": 112,
+            "rescues_from_below30": 0,
+            "displaced": 117
+          },
+          "long": {
+            "feeds": 2785,
+            "baseline": 0.2935020715652704,
+            "candidate": 0.2926679893790243,
+            "delta": -0.0008340821862461655,
+            "ci95": [
+              -0.002123946994047532,
+              0.0004328763475164014
+            ],
+            "rescues": 47,
+            "rescues_from_below30": 0,
+            "displaced": 58
+          },
+          "short": {
+            "feeds": 4757,
+            "baseline": 0.4609243747202941,
+            "candidate": 0.4607699802598331,
+            "delta": -0.00015439446046094937,
+            "ci95": [
+              -0.0016220725994845083,
+              0.0012737574143192511
+            ],
+            "rescues": 65,
+            "rescues_from_below30": 0,
+            "displaced": 59
+          }
+        },
+        "clicked_first_gained": 49,
+        "clicked_first_lost": 55,
+        "test_mix": {
+          "observed_delta": -0.00040537965222862753,
+          "transported_delta": -0.0007852911323628829,
+          "observed_by_position_1_2to10_rest": [
+            -0.00022329460672407915,
+            -0.0002927645542568786,
+            0.00011067950875233024
+          ],
+          "transported_by_position_1_2to10_rest": [
+            -0.0015188056574563515,
+            2.2329869239742125e-05,
+            0.0007111846558537264
+          ],
+          "covered_test_fraction": 0.9995453750655708,
+          "effective_validation_feeds": 2091.5039649196465
+        }
+      },
+      "smooth_first": {
+        "ndcg": {
+          "all": {
+            "feeds": 7542,
+            "baseline": 0.39910110313626584,
+            "candidate": 0.39905165684521227,
+            "delta": -4.944629105359727e-05,
+            "ci95": [
+              -0.000319398249665848,
+              0.00021266952175146838
+            ],
+            "rescues": 11,
+            "rescues_from_below30": 0,
+            "displaced": 17
+          },
+          "long": {
+            "feeds": 2785,
+            "baseline": 0.2935020715652704,
+            "candidate": 0.29335245824832495,
+            "delta": -0.000149613316945523,
+            "ci95": [
+              -0.0003880070088206626,
+              3.844870053247334e-05
+            ],
+            "rescues": 3,
+            "rescues_from_below30": 0,
+            "displaced": 7
+          },
+          "short": {
+            "feeds": 4757,
+            "baseline": 0.4609243747202941,
+            "candidate": 0.46093357151671355,
+            "delta": 9.19679641939269e-06,
+            "ci95": [
+              -0.0003962868156744338,
+              0.0003961934642091208
+            ],
+            "rescues": 8,
+            "rescues_from_below30": 0,
+            "displaced": 10
+          }
+        },
+        "clicked_first_gained": 2,
+        "clicked_first_lost": 5,
+        "test_mix": {
+          "observed_delta": -4.944629105359724e-05,
+          "transported_delta": -3.915427714286256e-06,
+          "observed_by_position_1_2to10_rest": [
+            -0.00024389307588124835,
+            0.00011422247807802302,
+            8.022430674962811e-05
+          ],
+          "transported_by_position_1_2to10_rest": [
+            -0.00013646000297842358,
+            7.525763801484545e-05,
+            5.7286937249291876e-05
+          ],
+          "covered_test_fraction": 0.9995453750655708,
+          "effective_validation_feeds": 2091.5039649196465
+        }
+      },
+      "two_students_smooth": {
+        "ndcg": {
+          "all": {
+            "feeds": 7542,
+            "baseline": 0.39910110313626584,
+            "candidate": 0.3988595633523143,
+            "delta": -0.0002415397839515425,
+            "ci95": [
+              -0.0013004048122527364,
+              0.0008303859788017049
+            ],
+            "rescues": 108,
+            "rescues_from_below30": 0,
+            "displaced": 118
+          },
+          "long": {
+            "feeds": 2785,
+            "baseline": 0.2935020715652704,
+            "candidate": 0.29268346883688606,
+            "delta": -0.0008186027283843697,
+            "ci95": [
+              -0.0021264463182157417,
+              0.00045229070829396297
+            ],
+            "rescues": 46,
+            "rescues_from_below30": 0,
+            "displaced": 61
+          },
+          "short": {
+            "feeds": 4757,
+            "baseline": 0.4609243747202941,
+            "candidate": 0.46102067817793296,
+            "delta": 9.63034576388346e-05,
+            "ci95": [
+              -0.001384897343516322,
+              0.001511398941844597
+            ],
+            "rescues": 62,
+            "rescues_from_below30": 0,
+            "displaced": 57
+          }
+        },
+        "clicked_first_gained": 50,
+        "clicked_first_lost": 55,
+        "test_mix": {
+          "observed_delta": -0.0002415397839515413,
+          "transported_delta": -0.00038000887944618627,
+          "observed_by_position_1_2to10_rest": [
+            -9.873770074928041e-06,
+            -0.000478866599953568,
+            0.0002472005860769547
+          ],
+          "transported_by_position_1_2to10_rest": [
+            -0.0006546241089618905,
+            -0.00044732583216891667,
+            0.000721941061684621
+          ],
+          "covered_test_fraction": 0.9995453750655708,
+          "effective_validation_feeds": 2091.5039649196465
+        }
+      },
+      "smoothing_increment": {
+        "ndcg": {
+          "all": {
+            "feeds": 7542,
+            "baseline": 0.3986957234840372,
+            "candidate": 0.3988595633523143,
+            "delta": 0.00016383986827708496,
+            "ci95": [
+              -4.882847106375041e-05,
+              0.00039536942526435624
+            ],
+            "rescues": 5,
+            "rescues_from_below30": 0,
+            "displaced": 10
+          },
+          "long": {
+            "feeds": 2785,
+            "baseline": 0.2926679893790243,
+            "candidate": 0.29268346883688606,
+            "delta": 1.5479457861795904e-05,
+            "ci95": [
+              -0.00017288676111557332,
+              0.00018119193337759684
+            ],
+            "rescues": 1,
+            "rescues_from_below30": 0,
+            "displaced": 5
+          },
+          "short": {
+            "feeds": 4757,
+            "baseline": 0.4607699802598331,
+            "candidate": 0.46102067817793296,
+            "delta": 0.00025069791809978416,
+            "ci95": [
+              -7.67362004641199e-05,
+              0.0006012756938935165
+            ],
+            "rescues": 4,
+            "rescues_from_below30": 0,
+            "displaced": 5
+          }
+        },
+        "clicked_first_gained": 3,
+        "clicked_first_lost": 2,
+        "test_mix": {
+          "observed_delta": 0.00016383986827708507,
+          "transported_delta": 0.0004052822529166972,
+          "observed_by_position_1_2to10_rest": [
+            0.0002134208366491512,
+            -0.00018610204569669033,
+            0.0001365210773246242
+          ],
+          "transported_by_position_1_2to10_rest": [
+            0.0008641815484944624,
+            -0.0004696557014086583,
+            1.0756405830893093e-05
+          ],
+          "covered_test_fraction": 0.9995453750655708,
+          "effective_validation_feeds": 2091.5039649196465
+        }
+      },
+      "second_increment_after_smoothing": {
+        "ndcg": {
+          "all": {
+            "feeds": 7542,
+            "baseline": 0.39905165684521227,
+            "candidate": 0.3988595633523143,
+            "delta": -0.00019209349289794523,
+            "ci95": [
+              -0.0012509018921517845,
+              0.0008842959493963352
+            ],
+            "rescues": 107,
+            "rescues_from_below30": 0,
+            "displaced": 111
+          },
+          "long": {
+            "feeds": 2785,
+            "baseline": 0.29335245824832495,
+            "candidate": 0.29268346883688606,
+            "delta": -0.0006689894114388469,
+            "ci95": [
+              -0.0019815304918153203,
+              0.0006036645604945292
+            ],
+            "rescues": 49,
+            "rescues_from_below30": 0,
+            "displaced": 60
+          },
+          "short": {
+            "feeds": 4757,
+            "baseline": 0.46093357151671355,
+            "candidate": 0.46102067817793296,
+            "delta": 8.710666121944186e-05,
+            "ci95": [
+              -0.001392575364689305,
+              0.0015161180627953365
+            ],
+            "rescues": 58,
+            "rescues_from_below30": 0,
+            "displaced": 51
+          }
+        },
+        "clicked_first_gained": 51,
+        "clicked_first_lost": 53,
+        "test_mix": {
+          "observed_delta": -0.00019209349289794355,
+          "transported_delta": -0.00037609345173189926,
+          "observed_by_position_1_2to10_rest": [
+            0.00023401930580632034,
+            -0.0005930890780315903,
+            0.0001669762793273264
+          ],
+          "transported_by_position_1_2to10_rest": [
+            -0.0005181641059834668,
+            -0.000522583470183763,
+            0.0006646541244353304
+          ],
+          "covered_test_fraction": 0.9995453750655708,
+          "effective_validation_feeds": 2091.5039649196465
+        }
+      }
+    }
+  },
+  "selection": "incumbent",
+  "test_rows": 2904806,
+  "test_feeds": 28595,
+  "incumbent_test_order_exact": true,
+  "public_challenger": "two_students",
+  "submission": "distilled_two_students.parquet"
+}
