@@ -5,6 +5,12 @@
   "feeds": 28595,
   "sha256": "adca7de9f8832ebbf11a64d456c3b598ae8719fa20bd98a80d99df93a9e80c79",
   "verification": "CPU replay from six saved predictions, byte-for-byte identical to the accepted file",
+  "single_student": {
+    "submission": "distilled_student.parquet",
+    "public_ndcg": 0.3921554549005083,
+    "sha256": "4118eb1af6e64578139f92a38cac1b4bf2f1cfaf9989b2bf52ec0236bdc4f355",
+    "verification": "CPU replay from the first student's archived train-only test scores, byte-for-byte identical to its original submission"
+  },
   "environment": {
     "python": "3.12",
     "numpy": "2.5.4",

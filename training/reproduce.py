@@ -17,6 +17,7 @@ COMMIT = "aeb69b77d3c23fc5ce05d126a0899a65fe4e7027"
 URL = "https://github.com/hivaze/avito-personal-ranking-2026.git"
 ENTRY = Path(__file__).resolve()
 MEMBER_RUNNER = ENTRY.with_name("resumable_member.py")
+BASE_MEMBER = "w5_e10_base_s951"
 PROJECT = Path("/content/drive/MyDrive/avito_ml_2026")
 WORK = Path("/content/avito_ml_2026")
 
@@ -27,7 +28,16 @@ def arguments():
     )
     parser.add_argument(
         "stage",
-        choices=["preflight", "setup", "prepare", "fit", "adapt", "single", "ensemble"],
+        choices=[
+            "preflight",
+            "setup",
+            "prepare",
+            "fit",
+            "adapt",
+            "single",
+            "students",
+            "ensemble",
+        ],
     )
     parser.add_argument("--profile", choices=["compact", "full"], default="compact")
     parser.add_argument("--checkout", type=Path, default=Path("/content/avito-public-aeb69b77"))
@@ -67,10 +77,12 @@ def checkout(repo):
 
 def setup(repo):
     checkout(repo)
-    if not shutil.which("uv"):
+    uv = ["uv"]
+    if not shutil.which(uv[0]):
         subprocess.run([sys.executable, "-m", "pip", "install", "uv"], check=True)
+        uv = [sys.executable, "-m", "uv"]
     subprocess.run(
-        ["uv", "sync", "--locked", "--no-default-groups", "--python", "3.12"],
+        [*uv, "sync", "--locked", "--no-default-groups", "--python", "3.12"],
         cwd=repo,
         check=True,
     )
@@ -95,16 +107,26 @@ def configure(args):
     # score template, including its {key}, when relocating the artifact tree.
     upstream = (repo / "configs" / "paths.toml").read_text(encoding="utf-8")
     for old, new in (
-        ('root = ".."', "root = " + json.dumps(str(repo))),
-        ('"configs/recipes"', json.dumps(str(recipes))),
-        ('"artifacts/data/raw"', json.dumps(str(args.data))),
-        ('"artifacts/data/competition"', json.dumps(str(args.data))),
+        ('root = ".."', "root = " + json.dumps(str(repo), ensure_ascii=False)),
+        ('"configs/recipes"', json.dumps(str(recipes), ensure_ascii=False)),
+        ('"artifacts/data/raw"', json.dumps(str(args.data), ensure_ascii=False)),
+        (
+            '"artifacts/data/competition"',
+            json.dumps(str(args.data), ensure_ascii=False),
+        ),
     ):
         upstream = upstream.replace(old, new)
     for name in ("runs", "submissions", "exploration", "teachers"):
-        upstream = upstream.replace(f'"artifacts/{name}', '"' + (args.outputs / name).as_posix())
-    upstream = upstream.replace('"artifacts/', '"' + args.cache.as_posix() + "/")
+        prefix = json.dumps((args.outputs / name).as_posix(), ensure_ascii=False)[:-1]
+        upstream = upstream.replace(f'"artifacts/{name}', prefix)
+    prefix = json.dumps(args.cache.as_posix() + "/", ensure_ascii=False)[:-1]
+    upstream = upstream.replace('"artifacts/', prefix)
     file = cfg / "paths.toml"
+    if args.stage == "students":
+        teacher = args.outputs / "teachers" / "pair_compact" / "mean.npy"
+        target = json.dumps(str(teacher), ensure_ascii=False)
+        upstream = upstream.replace("[teachers]", f"[teachers]\npair_compact = {target}", 1)
+        file = cfg / "pair_paths.toml"
     file.write_text(upstream, encoding="utf-8")
     os.environ["AVITO_PATHS"] = str(file)
     os.environ["PYTHONPATH"] = str(repo)
@@ -399,6 +421,49 @@ def assemble(args, names=None, train_only=False):
     print(metrics, file, flush=True)
 
 
+def train_students(args):
+    """Продолжить от базовой сети этого запуска и экспортировать прогнозы трёх моделей."""
+    runs = args.outputs / "runs"
+    receipt = runs / "resume" / BASE_MEMBER / "completed.json"
+    if not receipt.is_file():
+        raise FileNotFoundError(
+            f"Сначала обучите базовый ранкер командой single. Ожидается {receipt}"
+        )
+    record = json.loads(receipt.read_text(encoding="utf-8"))
+    flags = [
+        "--parent",
+        str(runs / "checkpoints" / (BASE_MEMBER + ".pt")),
+        "--parent-sha256",
+        record["sha256"]["checkpoint"],
+        "--reference-ndcg",
+        str(record["summary"]["val_ndcg"]),
+        "--out",
+        str(runs / "predictions"),
+    ]
+    for stage in (
+        "check",
+        "light",
+        "export_light",
+        "teacher",
+        "student",
+        "export_student",
+        "second_student",
+        "export_second",
+    ):
+        print(f"distilled_pair.py {stage}", flush=True)
+        subprocess.run(
+            [
+                sys.executable,
+                "-u",
+                str(ENTRY.with_name("distilled_pair.py")),
+                stage,
+                *flags,
+            ],
+            cwd=args.checkout,
+            check=True,
+        )
+
+
 def main():
     args = arguments()
     args.checkout = args.checkout.resolve()
@@ -463,6 +528,11 @@ def main():
         raise FileNotFoundError(f"Copy the member runner alongside this entry: {MEMBER_RUNNER}")
     if not (args.cache / "prepared" / (args.profile + "_extras")).is_file():
         raise FileNotFoundError(f"Run 'prepare --profile {args.profile}' in this cache first.")
+    if args.stage == "students":
+        if args.profile != "compact":
+            raise ValueError("Две модели-учителя и студенты используют профиль compact.")
+        train_students(args)
+        return
     gpu = gpu_free_gib()
     minimum = 6 if args.stage == "adapt" else 55
     if gpu is None or gpu < minimum:
@@ -470,7 +540,7 @@ def main():
             f"GPU 0 free VRAM is {gpu} GiB; {args.stage} needs at least {minimum} GiB."
         )
     if args.stage in ("fit", "adapt", "single"):
-        name = "w5_e10_base_s951"
+        name = BASE_MEMBER
         ckpt = args.outputs / "runs" / "checkpoints" / f"{name}.pt"
         if args.stage == "adapt" and not ckpt.is_file():
             raise FileNotFoundError(f"Run fit first. Expected {ckpt}")

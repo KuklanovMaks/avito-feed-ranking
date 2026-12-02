@@ -80,10 +80,21 @@ def assemble(anchor, light, first, second, w5_train, w5_adapted):
     return anchor[KEYS].merge(ranked, on=KEYS, validate="one_to_one", sort=False)
 
 
-def verify_inputs(directory):
+def assemble_student(frame):
+    """Сабмит первого широкого студента по исходной оценке до адаптации."""
+    groups = FeedGroups(frame[KEYS])
+    rows = groups.align(frame, ["trainonly"])
+    ranked = groups.keys.assign(score=groups.ordinal(rows.trainonly.to_numpy()))
+    return frame[KEYS].merge(ranked, on=KEYS, validate="one_to_one", sort=False)
+
+
+def verify_inputs(directory, anchor=None, student_only=False):
     manifest = Path(__file__).parent / "results" / "input_sha256.json"
     for name, expected in json.loads(manifest.read_text()).items():
-        with (directory / name).open("rb") as stream:
+        if student_only and name != FIRST:
+            continue
+        file = anchor if name == ANCHOR and anchor is not None else directory / name
+        with file.open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
                 raise ValueError(f"Контрольная сумма исходного эксперимента отличается: {name}")
 
@@ -91,7 +102,18 @@ def verify_inputs(directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--inputs", type=Path, required=True, help="Каталог с шестью файлами прогноза"
+        "--inputs", type=Path, required=True, help="Каталог с прогнозами нейросетей"
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--student-only",
+        action="store_true",
+        help="Собрать сабмит первого широкого студента по одному файлу прогноза",
+    )
+    mode.add_argument(
+        "--anchor",
+        type=Path,
+        help=f"Ранжирование с поправками (по умолчанию --inputs/{ANCHOR})",
     )
     parser.add_argument("--output", type=Path, required=True, help="Путь для итогового parquet")
     parser.add_argument(
@@ -101,13 +123,18 @@ def main():
     )
     args = parser.parse_args()
     if args.verify_inputs:
-        verify_inputs(args.inputs)
-    anchor, light, first, second = (
-        pd.read_parquet(args.inputs / name) for name in (ANCHOR, LIGHT, FIRST, SECOND)
-    )
-    train = np.load(args.inputs / f"{W5}_trainonly_test.npy", allow_pickle=False)
-    adapted = np.load(args.inputs / f"{W5}_n2cpv3s3_test.npy", allow_pickle=False)
-    result = assemble(anchor, light, first, second, train, adapted)
+        verify_inputs(args.inputs, args.anchor, args.student_only)
+    if args.student_only:
+        first = pd.read_parquet(args.inputs / FIRST, columns=[*KEYS, "trainonly"])
+        result = assemble_student(first)
+    else:
+        anchor = pd.read_parquet(args.anchor or args.inputs / ANCHOR)
+        light, first, second = (
+            pd.read_parquet(args.inputs / name) for name in (LIGHT, FIRST, SECOND)
+        )
+        train = np.load(args.inputs / f"{W5}_trainonly_test.npy", allow_pickle=False)
+        adapted = np.load(args.inputs / f"{W5}_n2cpv3s3_test.npy", allow_pickle=False)
+        result = assemble(anchor, light, first, second, train, adapted)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     result.to_parquet(args.output, index=False)
     print(f"{args.output}: {len(result):,} строк, {result.feed_id.nunique():,} лент")
